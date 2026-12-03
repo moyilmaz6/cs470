@@ -1,0 +1,7 @@
+SMS Spam Collection. Almeida, T. and Hidalgo, J. (2011).
+UCI Machine Learning Repository. https://doi.org/10.24432/C5CC84
+Source: https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip
+License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+The message file is redistributed unchanged. Original readme included.
+Downloaded archive SHA256: 1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3
+The program removes duplicate normalized texts before splitting; it does not edit the source file.
