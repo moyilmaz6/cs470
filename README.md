@@ -4,6 +4,8 @@ This project demonstrates stochastic gradient descent (SGD) on a convex problem 
 
 Team members are Jeremiah Tanner, Jailin West, Kaden Hughes, Humza Almehmi, Briana Plummer and Mehmet Oguz Yilmaz.
 
+The recorded demonstration is the file `video.mp4` in this submission.
+
 ## Problem
 
 We use linear least-squares regression, which is a convex problem. The model predicts the fare of a New York City yellow taxi trip from the trip distance and the trip duration.
@@ -11,6 +13,14 @@ We use linear least-squares regression, which is a convex problem. The model pre
 The data comes from the [NYC TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page). We train on 8,100,066 trips from January to March 2024 and test on 2,837,419 trips from April 2024.
 
 We keep only standard-rate trips. A trip is kept if the fare is between $3 and $200, the distance is between 0.1 and 50 miles, the duration is between 1 and 120 minutes and the average speed is between 1 and 70 mph. The fare must also be one that the 2024 taxi meter could produce.
+
+## Algorithm
+
+Both algorithms start with all weights at zero and minimize the average squared error over the training trips.
+
+SGD picks one random trip at each step. It computes the prediction error on that trip and moves the weights a small step against the gradient of that error. The step size at step k is lr0 / (1 + k / tau), so the steps get smaller over time and the weights settle near the best solution. Each step costs O(d) work, where d is the number of weights.
+
+GD uses every trip at each step. It averages the gradient over all n trips and then moves the weights with a fixed step size. Each step costs O(nd) work, so GD gets slower as the data grows.
 
 ## Language and requirements
 
